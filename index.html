@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>データからどんなことが言えるかな</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"M PLUS Rounded 1c"', '"Noto Sans JP"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; font-size: 12pt; }
+            .print-card { border: 2px solid #ccc !important; page-break-inside: avoid; }
+            .print-textarea { border: 1px solid #000 !important; height: 120px !important; }
+        }
+        .drag-over {
+            border-color: #3b82f6 !important;
+            background-color: #eff6ff !important;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 min-h-screen font-sans pb-16">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-slate-100 shadow-sm border-b border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5">
+                    <!-- Bulb badge -->
+                    <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                        💡 考える
+                    </span>
+                    <!-- Pencil badge -->
+                    <span class="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                        ✏️ 活用
+                    </span>
+                </div>
+                <h1 class="text-lg sm:text-2xl font-bold tracking-tight">データからどんなことが言えるかな</h1>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                    🖨️ 印刷する
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- Instruction Block -->
+        <div class="bg-white rounded-2xl p-6 shadow-md shadow-slate-100/40 border border-slate-200/80 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-2 h-full bg-indigo-600"></div>
+            <h2 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                📊 二つのグラフをもとに推理してみよう！
+            </h2>
+            <p class="text-sm sm:text-base leading-relaxed text-slate-600">
+                次の2つのグラフは、あるスーパーのお客さんのデータです。<br class="hidden sm:inline">
+                これを見て、下の4つのカードを<strong>「A: データから言えそう」</strong>と<strong>「B: データからは言えなそう」</strong>の二つのボックスに分けてみよう。
+            </p>
+        </div>
+
+        <!-- Graphs Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Graph 1: 客層 -->
+            <div class="bg-white p-6 rounded-2xl shadow-md shadow-slate-100/40 border border-slate-200/80 flex flex-col h-full">
+                <div class="mb-3">
+                    <span class="bg-blue-50 text-blue-600 border border-blue-200/60 text-xs font-bold px-2.5 py-1 rounded-full">データ 1</span>
+                    <h3 class="text-base font-bold text-slate-900 inline-block ml-2">お客さんの年齢層（時間帯別の割合）</h3>
+                </div>
+                <div class="flex-1 flex flex-col justify-between">
+                    <!-- SVG Chart -->
+                    <div class="w-full relative py-2">
+                        <svg viewBox="0 0 500 320" class="w-full overflow-visible">
+                            <!-- Grid lines -->
+                            <line x1="60" y1="50" x2="480" y2="50" stroke="#f1f5f9" stroke-width="2" />
+                            <line x1="60" y1="150" x2="480" y2="150" stroke="#f1f5f9" stroke-width="2" />
+                            <line x1="60" y1="250" x2="480" y2="250" stroke="#cbd5e1" stroke-width="2" />
+
+                            <!-- Y-Axis labels -->
+                            <text x="50" y="55" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">100%</text>
+                            <text x="50" y="155" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">50%</text>
+                            <text x="50" y="255" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">0%</text>
+
+                            <!-- Legend -->
+                            <g transform="translate(380, 70)">
+                                <!-- 60代 -->
+                                <rect x="0" y="0" width="14" height="14" fill="#2563eb" rx="2" />
+                                <text x="20" y="11" font-size="11" fill="#475569" font-weight="bold">60代</text>
+                                <!-- 50代 -->
+                                <rect x="0" y="25" width="14" height="14" fill="#ef4444" rx="2" />
+                                <text x="20" y="36" font-size="11" fill="#475569" font-weight="bold">50代</text>
+                                <!-- 40代 -->
+                                <rect x="0" y="50" width="14" height="14" fill="#f59e0b" rx="2" />
+                                <text x="20" y="61" font-size="11" fill="#475569" font-weight="bold">40代</text>
+                                <!-- 30代 -->
+                                <rect x="0" y="75" width="14" height="14" fill="#10b981" rx="2" />
+                                <text x="20" y="86" font-size="11" fill="#475569" font-weight="bold">30代</text>
+                                <!-- 20代 -->
+                                <rect x="0" y="100" width="14" height="14" fill="#06b6d4" rx="2" />
+                                <text x="20" y="111" font-size="11" fill="#475569" font-weight="bold">20代</text>
+                            </g>
+
+                            <!-- Bars -->
+                            <!-- お昼 (10~13時) -->
+                            <g transform="translate(100, 0)">
+                                <rect x="0" y="50" width="45" height="100" fill="#2563eb" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="150" width="45" height="60" fill="#ef4444" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="210" width="45" height="20" fill="#f59e0b" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="230" width="45" height="10" fill="#10b981" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="240" width="45" height="10" fill="#06b6d4" class="hover:opacity-90 transition-all duration-200" />
+                                
+                                <text x="22" y="105" font-size="11" fill="white" font-weight="bold" text-anchor="middle">50%</text>
+                                <text x="22" y="185" font-size="11" fill="white" font-weight="bold" text-anchor="middle">30%</text>
+                                <text x="22" y="224" font-size="10" fill="white" font-weight="bold" text-anchor="middle">10%</text>
+                                <text x="22" y="238" font-size="8" fill="white" font-weight="bold" text-anchor="middle">5</text>
+                                <text x="22" y="248" font-size="8" fill="white" font-weight="bold" text-anchor="middle">5</text>
+                            </g>
+
+                            <!-- 夕方 (16~18時) -->
+                            <g transform="translate(200, 0)">
+                                <rect x="0" y="50" width="45" height="10" fill="#2563eb" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="60" width="45" height="20" fill="#ef4444" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="80" width="45" height="80" fill="#f59e0b" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="160" width="45" height="80" fill="#10b981" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="240" width="45" height="10" fill="#06b6d4" class="hover:opacity-90 transition-all duration-200" />
+                                
+                                <text x="22" y="58" font-size="8" fill="white" font-weight="bold" text-anchor="middle">5</text>
+                                <text x="22" y="74" font-size="10" fill="white" font-weight="bold" text-anchor="middle">10%</text>
+                                <text x="22" y="125" font-size="11" fill="white" font-weight="bold" text-anchor="middle">40%</text>
+                                <text x="22" y="205" font-size="11" fill="white" font-weight="bold" text-anchor="middle">40%</text>
+                                <text x="22" y="248" font-size="8" fill="white" font-weight="bold" text-anchor="middle">5</text>
+                            </g>
+
+                            <!-- 夜 (19~21時) -->
+                            <g transform="translate(300, 0)">
+                                <rect x="0" y="50" width="45" height="10" fill="#ef4444" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="60" width="45" height="20" fill="#f59e0b" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="80" width="45" height="20" fill="#10b981" class="hover:opacity-90 transition-all duration-200" />
+                                <rect x="0" y="100" width="45" height="150" fill="#06b6d4" class="hover:opacity-90 transition-all duration-200" />
+                                
+                                <text x="22" y="58" font-size="8" fill="white" font-weight="bold" text-anchor="middle">5</text>
+                                <text x="22" y="74" font-size="10" fill="white" font-weight="bold" text-anchor="middle">10%</text>
+                                <text x="22" y="94" font-size="10" fill="white" font-weight="bold" text-anchor="middle">10%</text>
+                                <text x="22" y="180" font-size="11" fill="white" font-weight="bold" text-anchor="middle">70%</text>
+                            </g>
+
+                            <!-- X-Axis Labels -->
+                            <text x="122" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">お昼</text>
+                            <text x="122" y="287" font-size="10" fill="#64748b" text-anchor="middle">10時〜13時</text>
+
+                            <text x="222" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">夕方</text>
+                            <text x="222" y="287" font-size="10" fill="#64748b" text-anchor="middle">16時〜18時</text>
+
+                            <text x="322" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">夜</text>
+                            <text x="322" y="287" font-size="10" fill="#64748b" text-anchor="middle">19時〜21時</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graph 2: 混み具合 -->
+            <div class="bg-white p-6 rounded-2xl shadow-md shadow-slate-100/40 border border-slate-200/80 flex flex-col h-full">
+                <div class="mb-3">
+                    <span class="bg-rose-50 text-rose-600 border border-rose-200/60 text-xs font-bold px-2.5 py-1 rounded-full">データ 2</span>
+                    <h3 class="text-base font-bold text-slate-900 inline-block ml-2">スーパーの混み具合（全体の人数）</h3>
+                </div>
+                <div class="flex-1 flex flex-col justify-between">
+                    <div class="w-full relative py-2">
+                        <svg viewBox="0 0 500 320" class="w-full overflow-visible">
+                            <!-- Grid lines -->
+                            <line x1="50" y1="50" x2="480" y2="50" stroke="#f1f5f9" stroke-width="2" />
+                            <line x1="50" y1="116.6" x2="480" y2="116.6" stroke="#f1f5f9" stroke-width="2" />
+                            <line x1="50" y1="183.3" x2="480" y2="183.3" stroke="#f1f5f9" stroke-width="2" />
+                            <line x1="50" y1="250" x2="480" y2="250" stroke="#cbd5e1" stroke-width="2" />
+
+                            <!-- Y-Axis labels -->
+                            <text x="40" y="54" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">60人</text>
+                            <text x="40" y="120.6" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">40人</text>
+                            <text x="40" y="187.3" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">20人</text>
+                            <text x="40" y="254" font-size="11" font-weight="bold" fill="#64748b" text-anchor="end">0人</text>
+
+                            <!-- Path Line -->
+                            <path d="M 60,233.3 L 95,150 L 130,83.3 L 165,216.6 L 200,233.3 L 235,216.6 L 270,216.6 L 305,83.3 L 340,150 L 375,183.3 L 410,150 L 445,83.3" 
+                                  fill="none" stroke="#4f46e5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- Data Points and Labels -->
+                            <!-- 10時 (60, 233.3) -->
+                            <circle cx="60" cy="233.3" r="5" fill="#4f46e5" class="cursor-pointer hover:r-7 transition-all" onclick="showVal(10, 5)" />
+                            <text x="60" y="218.3" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">5人</text>
+                            <text x="60" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">10</text>
+                            <text x="60" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 11時 (95, 150) -->
+                            <circle cx="95" cy="150" r="5" fill="#4f46e5" class="cursor-pointer hover:r-7 transition-all" onclick="showVal(11, 30)" />
+                            <text x="95" y="135" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">30人</text>
+                            <text x="95" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">11</text>
+                            <text x="95" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 12時 (130, 83.3) -->
+                            <circle cx="130" cy="83.3" r="6" fill="#ef4444" stroke="white" stroke-width="1.5" class="cursor-pointer" />
+                            <text x="130" y="65" font-size="11" font-weight="black" fill="#dc2626" text-anchor="middle">50人</text>
+                            <text x="130" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">12</text>
+                            <text x="130" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 13時 (165, 216.6) -->
+                            <circle cx="165" cy="216.6" r="5" fill="#4f46e5" />
+                            <text x="165" y="201.6" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">10人</text>
+                            <text x="165" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">13</text>
+                            <text x="165" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 14時 (200, 233.3) -->
+                            <circle cx="200" cy="233.3" r="5" fill="#4f46e5" />
+                            <text x="200" y="218.3" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">5人</text>
+                            <text x="200" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">14</text>
+                            <text x="200" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 15時 (235, 216.6) -->
+                            <circle cx="235" cy="216.6" r="5" fill="#4f46e5" />
+                            <text x="235" y="201.6" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">10人</text>
+                            <text x="235" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">15</text>
+                            <text x="235" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 16時 (270, 216.6) -->
+                            <circle cx="270" cy="216.6" r="5" fill="#4f46e5" />
+                            <text x="270" y="201.6" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">10人</text>
+                            <text x="270" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">16</text>
+                            <text x="270" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 17時 (305, 83.3) -->
+                            <circle cx="305" cy="83.3" r="6" fill="#ef4444" stroke="white" stroke-width="1.5" />
+                            <text x="305" y="65" font-size="11" font-weight="black" fill="#dc2626" text-anchor="middle">50人</text>
+                            <text x="305" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">17</text>
+                            <text x="305" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 18時 (340, 150) -->
+                            <circle cx="340" cy="150" r="5" fill="#4f46e5" />
+                            <text x="340" y="135" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">30人</text>
+                            <text x="340" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">18</text>
+                            <text x="340" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 19時 (375, 183.3) -->
+                            <circle cx="375" cy="183.3" r="5" fill="#4f46e5" />
+                            <text x="375" y="168.3" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">20人</text>
+                            <text x="375" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">19</text>
+                            <text x="375" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 20時 (410, 150) -->
+                            <circle cx="410" cy="150" r="5" fill="#4f46e5" />
+                            <text x="410" y="135" font-size="10" font-weight="extrabold" fill="#475569" text-anchor="middle">30人</text>
+                            <text x="410" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">20</text>
+                            <text x="410" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+
+                            <!-- 21時 (445, 83.3) -->
+                            <circle cx="445" cy="83.3" r="6" fill="#ef4444" stroke="white" stroke-width="1.5" />
+                            <text x="445" y="65" font-size="11" font-weight="black" fill="#dc2626" text-anchor="middle">50人</text>
+                            <text x="445" y="272" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">21</text>
+                            <text x="445" y="287" font-size="10" fill="#64748b" text-anchor="middle">時</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Cards Deck area -->
+        <div class="bg-white p-6 rounded-2xl shadow-md shadow-slate-100/40 border border-slate-200/80 no-print" id="card-deck-section">
+            <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+                🏷️ 分類するカード (ドラッグまたはボタンで移動できます)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="cards-container">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </div>
+
+        <!-- Sorting Boxes Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Box A -->
+            <div class="bg-blue-50/20 border-2 border-dashed border-blue-200 rounded-2xl p-6 flex flex-col min-h-[280px] transition-colors" id="box-A" ondragover="allowDrop(event)" ondragleave="dragLeave('box-A')" ondrop="drop(event, 'A')">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-blue-100">
+                    <span class="text-lg font-bold text-blue-800 flex items-center gap-2">
+                        🔵 データから言えそう <span class="bg-blue-100/60 text-blue-700 px-2.5 py-0.5 rounded-full text-xs font-bold">A</span>
+                    </span>
+                </div>
+                <div id="box-A-cards" class="flex flex-col gap-3 flex-grow">
+                    <!-- Cards in Box A -->
+                </div>
+            </div>
+
+            <!-- Box B -->
+            <div class="bg-rose-50/20 border-2 border-dashed border-rose-200 rounded-2xl p-6 flex flex-col min-h-[280px] transition-colors" id="box-B" ondragover="allowDrop(event)" ondragleave="dragLeave('box-B')" ondrop="drop(event, 'B')">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b border-rose-100">
+                    <span class="text-lg font-bold text-rose-800 flex items-center gap-2">
+                        🔴 データからは言えなそう <span class="bg-rose-100/60 text-rose-700 px-2.5 py-0.5 rounded-full text-xs font-bold">B</span>
+                    </span>
+                </div>
+                <div id="box-B-cards" class="flex flex-col gap-3 flex-grow">
+                    <!-- Cards in Box B -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Reasons Textarea Section -->
+        <div class="bg-white p-6 rounded-2xl shadow-md shadow-slate-100/40 border border-slate-200/80 space-y-4 print-card">
+            <h3 class="text-lg font-bold text-slate-900 border-b pb-2 flex items-center gap-2">
+                ✍️ なぜそう考えたのかな？（理由を書いてみよう）
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 Reason -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-br from-cyan-500 to-cyan-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">1</span>
+                        <span class="font-bold text-sm text-slate-800">お昼の12時は60代のお客さんで混んでいる</span>
+                    </div>
+                    <textarea id="reason-1" class="print-textarea w-full p-3 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none h-24" placeholder="例: 12時のお店全体の混み具合は50人で多く、お昼時間帯の60代は50%で一番多いから、たくさんの60代がいる。"></textarea>
+                </div>
+
+                <!-- Card 2 Reason -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-br from-emerald-500 to-emerald-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+                        <span class="font-bold text-sm text-slate-800">お昼の2時は60代のお客さんで混んでいる</span>
+                    </div>
+                    <textarea id="reason-2" class="print-textarea w-full p-3 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none h-24" placeholder="例: お昼の2時(14時)は、お店全体に5人しかいないので、空いている。"></textarea>
+                </div>
+
+                <!-- Card 3 Reason -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-br from-amber-500 to-amber-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+                        <span class="font-bold text-sm text-slate-800">夕方の5時は20代のお客さんで混んでいる</span>
+                    </div>
+                    <textarea id="reason-3" class="print-textarea w-full p-3 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none h-24" placeholder="例: 夕方5時(17時)は50人で混んでいるが、20代は5%しかいないので空いている。"></textarea>
+                </div>
+
+                <!-- Card 4 Reason -->
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-gradient-to-br from-rose-500 to-rose-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs">4</span>
+                        <span class="font-bold text-sm text-slate-800">夜の9時は20代のお客さんで混んでいる</span>
+                    </div>
+                    <textarea id="reason-4" class="print-textarea w-full p-3 text-sm border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 focus:outline-none h-24" placeholder="例: 夜9時(21時)は50人で混んでおり、さらに夜は20代が70%もいるから。"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Answers / Check Buttons -->
+        <div class="flex flex-col items-center justify-center gap-4 py-4 no-print">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="checkAnswers()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-base font-bold px-8 py-3.5 rounded-xl shadow-md transition-all active:scale-[0.98] flex items-center gap-2">
+                    📝 答え合わせをする
+                </button>
+                <button onclick="resetAll()" class="bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold px-6 py-3.5 rounded-xl border border-slate-200 shadow-xs transition-all flex items-center gap-2">
+                    🔄 やりなおす
+                </button>
+            </div>
+            
+            <div id="score-banner" class="hidden text-center p-6 bg-emerald-50/80 border border-emerald-200 rounded-2xl max-w-xl w-full">
+                <h4 id="score-text" class="text-xl font-bold text-emerald-800 mb-1"></h4>
+                <p class="text-sm text-emerald-700">お疲れ様でした！それぞれのカードの下にある「答えと解説」を確認してみましょう！</p>
+            </div>
+        </div>
+
+        <!-- Detailed Explanations panel (Initially Hidden, shown on Check) -->
+        <div id="explanations-panel" class="hidden bg-white p-6 rounded-2xl shadow-md shadow-slate-100/40 border border-slate-200/80 space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 border-b pb-2 flex items-center gap-2">
+                📖 答えと詳しい解説
+            </h3>
+            <div class="space-y-4">
+                <div class="p-4 bg-blue-50/30 rounded-xl border border-blue-100/60">
+                    <span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">カード 1: データから言えそう (A)</span>
+                    <p class="text-sm leading-relaxed text-slate-700">
+                        <strong>解説:</strong> データ2を見ると、お昼の12時は「50人」で、1日の中でとても混んでいる時間帯です。また、データ1を見ると、お昼（10時〜13時）は60代が「50%」と一番多くなっています。全体の人数が多く、そのうち半分（25人）が60代なので、60代のお客さんでとても混んでいると言えます。
+                    </p>
+                </div>
+                <div class="p-4 bg-emerald-50/30 rounded-xl border border-emerald-100/60">
+                    <span class="inline-block bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">カード 2: データからは言えなそう (B)</span>
+                    <p class="text-sm leading-relaxed text-slate-700">
+                        <strong>解説:</strong> データ2を見ると、お昼の2時（14時）は「5人」しかおらず、お店はとても空いています。データ1ではお昼時間帯の60代の割合は50%と高いですが、全体の人数が5人しかいないため、60代のお客さんは2〜3人しかいません。これでは「混んでいる」とは言えません。
+                    </p>
+                </div>
+                <div class="p-4 bg-amber-50/30 rounded-xl border border-amber-100/60">
+                    <span class="inline-block bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">カード 3: データからは言えなそう (B)</span>
+                    <p class="text-sm leading-relaxed text-slate-700">
+                        <strong>解説:</strong> データ2を見ると、夕方の5時（17時）は「50人」でとても混んでいます。しかし、データ1を見ると、夕方（16時〜18時）の20代の割合はわずか「5%」しかいません。50人のうち5%は、たったの2.5人です。混んでいるのは30代や40代（それぞれ40%ずつ）であり、20代のお客さんで混んでいるとは言えません。
+                    </p>
+                </div>
+                <div class="p-4 bg-rose-50/30 rounded-xl border border-rose-100/60">
+                    <span class="inline-block bg-blue-600 text-white text-xs font-bold px-2 py-0.5 rounded mb-2">カード 4: データから言えそう (A)</span>
+                    <p class="text-sm leading-relaxed text-slate-700">
+                        <strong>解説:</strong> データ2を見ると、夜の9時（21時）は「50人」でとても混んでいます。また、データ1を見ると、夜（19時〜21時）は20代が「70%」と大部分を占めています。50人のうち70%は「35人」にのぼります。したがって、夜の9時は20代のお客さんで非常に混んでいると言えます。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-slate-400 text-xs py-8 border-t border-slate-100 no-print">
+        <p>© 2026 算数授業教材 「データからどんなことが言えるかな」</p>
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        const cardsData = [
+            { id: 1, text: "お昼の12時は60代のお客さんで混んでいる", correct: "A", bg: "bg-gradient-to-br from-cyan-500 to-cyan-600", border: "border-cyan-400/40", textCol: "text-white" },
+            { id: 2, text: "お昼の2時は60代のお客さんで混んでいる", correct: "B", bg: "bg-gradient-to-br from-emerald-500 to-emerald-600", border: "border-emerald-400/40", textCol: "text-white" },
+            { id: 3, text: "夕方の5時は20代のお客さんで混んでいる", correct: "B", bg: "bg-gradient-to-br from-amber-500 to-amber-600", border: "border-amber-400/40", textCol: "text-white" },
+            { id: 4, text: "夜の9時は20代のお客さんで混んでいる", correct: "A", bg: "bg-gradient-to-br from-rose-500 to-rose-600", border: "border-rose-400/40", textCol: "text-white" }
+        ];
+
+        let state = {
+            1: 'deck',
+            2: 'deck',
+            3: 'deck',
+            4: 'deck'
+        };
+
+        let checked = false;
+
+        function render() {
+            const deck = document.getElementById('cards-container');
+            const boxA = document.getElementById('box-A-cards');
+            const boxB = document.getElementById('box-B-cards');
+
+            deck.innerHTML = '';
+            boxA.innerHTML = '';
+            boxB.innerHTML = '';
+
+            let hasDeck = false;
+
+            cardsData.forEach(card => {
+                const pos = state[card.id];
+                const cardEl = document.createElement('div');
+                cardEl.id = `card-${card.id}`;
+                cardEl.className = `${card.bg} ${card.border} border-2 p-4 rounded-xl shadow-sm text-sm font-bold relative cursor-grab active:cursor-grabbing hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 ${card.textCol}`;
+                cardEl.draggable = true;
+                cardEl.ondragstart = (e) => drag(e, card.id);
+
+                // Badge and Text
+                let cardContent = `
+                    <div class="flex items-start gap-2.5">
+                        <span class="bg-white/20 px-2 py-0.5 rounded-full text-xs font-bold">${card.id}</span>
+                        <p class="leading-snug">${card.text}</p>
+                    </div>
+                `;
+
+                // Add correct/incorrect status if checked
+                if (checked && pos !== 'deck') {
+                    const isCorrect = pos === card.correct;
+                    cardContent += `
+                        <div class="absolute top-2 right-2 bg-white rounded-full p-0.5 shadow-md">
+                            ${isCorrect ? '✅' : '❌'}
+                        </div>
+                    `;
+                }
+
+                // Controls inside Card
+                let controls = '<div class="flex gap-1 justify-end mt-2 no-print">';
+                if (pos === 'deck') {
+                    hasDeck = true;
+                    controls += `
+                        <button onclick="moveCard(${card.id}, 'A')" class="bg-white/20 hover:bg-white/35 px-2.5 py-1 rounded text-xs font-bold transition flex items-center gap-1">Aへ</button>
+                        <button onclick="moveCard(${card.id}, 'B')" class="bg-white/20 hover:bg-white/35 px-2.5 py-1 rounded text-xs font-bold transition flex items-center gap-1">Bへ</button>
+                    `;
+                } else {
+                    controls += `
+                        <button onclick="moveCard(${card.id}, 'deck')" class="bg-white/20 hover:bg-white/35 px-2.5 py-1 rounded text-xs font-bold transition flex items-center gap-1">もどす</button>
+                    `;
+                }
+                controls += '</div>';
+
+                cardEl.innerHTML = cardContent + controls;
+
+                if (pos === 'deck') {
+                    deck.appendChild(cardEl);
+                } else if (pos === 'A') {
+                    boxA.appendChild(cardEl);
+                } else if (pos === 'B') {
+                    boxB.appendChild(cardEl);
+                }
+            });
+
+            // Handle placeholders
+            if (boxA.children.length === 0) {
+                boxA.innerHTML = '<p class="text-xs text-slate-400 m-auto py-8 text-center font-medium">ここにカードをドラッグするか、<br>カードの「Aへ」ボタンを押してね</p>';
+            }
+            if (boxB.children.length === 0) {
+                boxB.innerHTML = '<p class="text-xs text-slate-400 m-auto py-8 text-center font-medium">ここにカードをドラッグするか、<br>カードの「Bへ」ボタンを押してね</p>';
+            }
+
+            const deckSection = document.getElementById('card-deck-section');
+            if (!hasDeck) {
+                deckSection.style.display = 'none';
+            } else {
+                deckSection.style.display = 'block';
+            }
+        }
+
+        function moveCard(id, box) {
+            state[id] = box;
+            render();
+        }
+
+        // Drag and drop handlers
+        function drag(ev, id) {
+            ev.dataTransfer.setData("text/plain", id);
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+            const target = ev.currentTarget;
+            target.classList.add('drag-over');
+        }
+
+        function dragLeave(id) {
+            const target = document.getElementById(id);
+            target.classList.remove('drag-over');
+        }
+
+        function drop(ev, box) {
+            ev.preventDefault();
+            const target = ev.currentTarget;
+            target.classList.remove('drag-over');
+            const id = ev.dataTransfer.getData("text/plain");
+            if (id) {
+                moveCard(parseInt(id), box);
+            }
+        }
+
+        function checkAnswers() {
+            checked = true;
+            render();
+
+            let correctCount = 0;
+            cardsData.forEach(card => {
+                if (state[card.id] === card.correct) {
+                    correctCount++;
+                }
+            });
+
+            const banner = document.getElementById('score-banner');
+            const scoreText = document.getElementById('score-text');
+            const explanations = document.getElementById('explanations-panel');
+
+            scoreText.innerText = `結果：4問中 ${correctCount}問 正解！`;
+            banner.classList.remove('hidden');
+            explanations.classList.remove('hidden');
+
+            window.scrollTo({
+                top: banner.offsetTop - 100,
+                behavior: 'smooth'
+            });
+        }
+
+        function resetAll() {
+            state = { 1: 'deck', 2: 'deck', 3: 'deck', 4: 'deck' };
+            checked = false;
+            document.getElementById('reason-1').value = '';
+            document.getElementById('reason-2').value = '';
+            document.getElementById('reason-3').value = '';
+            document.getElementById('reason-4').value = '';
+            document.getElementById('score-banner').classList.add('hidden');
+            document.getElementById('explanations-panel').classList.add('hidden');
+            render();
+        }
+
+        // Init
+        render();
+    </script>
+</body>
+</html>
